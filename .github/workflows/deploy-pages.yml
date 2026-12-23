@@ -19,6 +19,8 @@ jobs:
   # Two jobs on purpose. If the upload and the deployment run in the same job,
   # the deployment sometimes starts before the uploaded files can be found.
   build:
+    # The course template has no Pages site. Learners deploy their own copies.
+    if: github.repository != 'Timon-Hoefer/room-booker-template'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
