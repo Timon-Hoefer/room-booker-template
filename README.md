@@ -19,16 +19,24 @@ There is no booking form and no booking logic yet.
 
 ## Run the app
 
-You need [Node.js](https://nodejs.org) 20 or newer. There is nothing to install.
+Use Git, the GitHub Copilot desktop app and a current [Node.js LTS](https://nodejs.org/en/download) with npm (22 or later). This app has no package dependencies.
 
 ```sh
 npm start
 ```
 
-Then open <http://localhost:8000>. In GitHub Codespaces, open the forwarded
-port 8000 instead (Ports tab). Press `Ctrl+C` to stop the server.
+Run the command in this folder. Visit the printed local URL, normally
+http://127.0.0.1:8000/. Press Ctrl+C to stop the server. If another copy
+is running, stop it before testing this one. Opening src/index.html
+directly can prevent the JavaScript modules from loading.
 
-To use another port on macOS, Linux or Codespaces: `PORT=8123 npm start`.
+## Use the GitHub Copilot desktop app
+
+In Sessions choose the local folder containing this README. For the main
+course exercises select This computer, Current checkout and Interactive.
+Compare the branch in Copilot with `git status -sb` in the same folder.
+Plan is useful for refinement. Pause before implementation. Inspect Changes,
+run the tests independently and keep the final merge decision with a person.
 
 ## Run the tests
 
@@ -73,8 +81,7 @@ read the code and run it without any setup.
    form. One sentence is enough to start.
 2. **Features are broken down into story issues.** Each story is small, has
    acceptance criteria and is created with the *Story* issue form.
-3. **An AI agent implements stories.** The agent follows `AGENTS.md` and opens
-   a pull request for each story.
+3. **An AI agent implements stories.** Copilot follows `AGENTS.md`. A person reviews the diff and opens a pull request for each story.
 4. **Humans review.** A person checks the pull request against the acceptance
    criteria. The `CI` workflow runs the tests on every pull request.
 5. **Merging to `main` deploys to GitHub Pages.** The `Deploy to GitHub Pages`
@@ -89,14 +96,17 @@ read the code and run it without any setup.
 
 ## Skills for the agent
 
-The folder `.agents/skills/` holds three skills. A skill is a set of instructions
-that an AI agent loads when it is needed. None of the three changes any file.
+A skill is a set of instructions that an AI agent loads when it is needed. It is a
+text file `SKILL.md` in a folder under `.agents/skills/`.
+
+This project has no skills yet. In the course you write two of them together with
+the agent:
 
 | Skill | Use it to |
 | --- | --- |
 | `grill-and-split` | question a feature and split it into small story drafts |
 | `change-review` | get a report on the changes of a story before a person reviews them |
-| `ui-check` | get a list of user interface problems and of things to try by hand |
 
-Call a skill in the agent chat, for example: `Use the skill ui-check.` If the agent
-does not know the skill, write: `Read .agents/skills/ui-check/SKILL.md and follow it.`
+Call a skill in a new Copilot session, for example: `Use the skill change-review.` If the
+agent does not know the skill, write:
+`Read .agents/skills/change-review/SKILL.md and follow it.`

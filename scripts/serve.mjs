@@ -1,6 +1,6 @@
 // Tiny static file server for local development. It has no dependencies.
-// It serves the src/ folder. Run `npm start`, then open http://localhost:8000
-// Use another port with: PORT=8123 npm start
+// It serves the src/ folder. Run `npm start`, then open the address it prints.
+// Stop other copies with Ctrl+C before starting this server.
 
 import { createReadStream } from "node:fs";
 import { stat } from "node:fs/promises";
@@ -86,12 +86,13 @@ const server = createServer(async (request, response) => {
 server.on("error", (error) => {
   const reason =
     error.code === "EADDRINUSE"
-      ? `Port ${PORT} is already in use. Try another one, for example: PORT=8123 npm start`
+      ? `Port ${PORT} is already in use. Stop the other preview with Ctrl+C, then try again`
       : error.message;
   console.error(`Could not start the server. ${reason}`);
   process.exit(1);
 });
 
-server.listen(PORT, () => {
-  console.log(`Room Booker is running at http://localhost:${PORT} (press Ctrl+C to stop)`);
+// Only serve this checkout on the local computer.
+server.listen(PORT, "127.0.0.1", () => {
+  console.log("Room Booker is running at http://127.0.0.1:" + PORT + "/ (press Ctrl+C to stop)");
 });

@@ -8,7 +8,7 @@ body:
     attributes:
       value: |
         Only the first field is needed to capture an idea. Leave the rest empty for now.
-        The other fields are filled in during **Explore** and **Shape**.
+        The other fields are filled in during **Shape**.
   - type: textarea
     id: idea
     attributes:
